@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PID 与神经网络增益调度倒立摆交互演示" />
+  <title>AI × 控制｜倒立摆实验室</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="eyebrow">先进控制理论 · 交互实验 01</span>
+        <h1>谁能让倒立摆<span>站稳？</span></h1>
+      </div>
+      <div class="header-actions">
+        <div class="live-pill"><i></i> 实时仿真 <strong id="fpsLabel">60 FPS</strong></div>
+        <button class="icon-btn" id="fullscreenBtn" aria-label="进入全屏" title="进入全屏">⛶</button>
+      </div>
+    </header>
+
+    <section class="experiment-grid">
+      <article class="stage-card">
+        <div class="stage-heading">
+          <div>
+            <span class="section-label">DIGITAL TWIN</span>
+            <h2>小车—倒立摆系统</h2>
+          </div>
+          <div class="status-chip" id="statusChip"><span></span><b id="statusText">等待启动</b></div>
+        </div>
+
+        <div class="sim-wrap" id="simWrap">
+          <canvas id="simCanvas" aria-label="倒立摆实时仿真动画"></canvas>
+          <div class="sim-metrics">
+            <div><small>摆角 θ</small><strong id="angleValue">0.0°</strong></div>
+            <div><small>小车位置 x</small><strong id="positionValue">0.00 m</strong></div>
+            <div><small>控制力 u</small><strong id="forceValue">0.0 N</strong></div>
+          </div>
+          <div class="disturbance-flash" id="disturbanceFlash">外部扰动 +18 N →</div>
+          <div class="stage-hint">点击两侧按钮施加冲击，或使用键盘 ← →</div>
+          <button class="push-btn left" id="pushLeft" aria-label="向左施加扰动">← <span>推一下</span></button>
+          <button class="push-btn right" id="pushRight" aria-label="向右施加扰动"><span>推一下</span> →</button>
+        </div>
+
+        <div class="plot-panel">
+          <div class="plot-head">
+            <div><span class="dot angle-dot"></span>摆角 θ(t)</div>
+            <div class="plot-legend"><span class="safe-line"></span>±5° 稳定带 <b>最近 8 秒</b></div>
+          </div>
+          <canvas id="plotCanvas" aria-label="最近八秒摆角曲线"></canvas>
+        </div>
+      </article>
+
+      <aside class="control-card">
+        <div class="control-heading">
+          <span class="section-label">CONTROLLER</span>
+          <h2>选择控制器</h2>
+          <p>同一对象、同一扰动，比较恢复能力。</p>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="控制器模式">
+          <button class="mode-tab" data-mode="off" role="tab"><kbd>1</kbd><span><b>无控制</b><small>开环系统</small></span></button>
+          <button class="mode-tab" data-mode="pid" role="tab"><kbd>2</kbd><span><b>固定 PID</b><small>经典反馈</small></span></button>
+          <button class="mode-tab active" data-mode="ai" role="tab" aria-selected="true"><kbd>3</kbd><span><b>AI 自整定</b><small>神经网络增益调度</small></span><em>推荐</em></button>
+        </div>
+
+        <div class="gain-card">
+          <div class="gain-title"><span>实时控制参数</span><small id="gainModeLabel">动态调整中</small></div>
+          <div class="gain-row"><label>K<sub>p</sub></label><div class="gain-track"><i id="kpBar"></i></div><output id="kpValue">42.0</output></div>
+          <div class="gain-row"><label>K<sub>i</sub></label><div class="gain-track"><i id="kiBar"></i></div><output id="kiValue">0.8</output></div>
+          <div class="gain-row"><label>K<sub>d</sub></label><div class="gain-track"><i id="kdBar"></i></div><output id="kdValue">8.6</output></div>
+          <p id="controllerExplain">小型神经网络根据摆角、角速度与误差历史，实时调度 PID 增益。</p>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label"><label for="massSlider">摆杆质量</label><output id="massValue">0.20 kg</output></div>
+          <input id="massSlider" type="range" min="0.1" max="0.5" step="0.01" value="0.2" />
+          <div class="range-labels"><span>轻</span><span>模型变化</span><span>重</span></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label"><label for="windSlider">持续风力</label><output id="windValue">0 N</output></div>
+          <input id="windSlider" type="range" min="-5" max="5" step="0.5" value="0" />
+          <div class="range-labels"><span>← 左</span><span>外部扰动</span><span>右 →</span></div>
+        </div>
+
+        <div class="control-actions">
+          <button class="primary-btn" id="demoBtn"><span>▶</span> 自动演示</button>
+          <button class="secondary-btn" id="resetBtn">↻ 重置</button>
+        </div>
+
+        <div class="takeaway">
+          <span>核心结论</span>
+          <p><b>控制理论</b>保证稳定，<b>人工智能</b>增强适应性。</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="presenter-bar">
+      <div class="stepper" aria-label="三分钟演示流程">
+        <button data-step="1"><span>01</span><b>让它倒下</b><small>开环不稳定</small></button>
+        <i></i>
+        <button data-step="2"><span>02</span><b>固定 PID</b><small>反馈能站稳</small></button>
+        <i></i>
+        <button data-step="3" class="active"><span>03</span><b>改变模型</b><small>固定参数变差</small></button>
+        <i></i>
+        <button data-step="4"><span>04</span><b>AI 自整定</b><small>适应新工况</small></button>
+      </div>
+      <div class="keyboard-hint"><kbd>Space</kbd> 重置 · <kbd>A</kbd> 自动演示</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
