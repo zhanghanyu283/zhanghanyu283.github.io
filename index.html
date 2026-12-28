@@ -1,12 +1,33 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>数学建模与复杂系统 · 开放笔记</title>
 <style>
 *{box-sizing:border-box}body{max-width:1110px;margin:auto;padding:0 5%;color:#171717;font:15px/1.8 system-ui,"Noto Sans CJK SC",sans-serif}header,footer,.bar,nav,summary{display:flex;align-items:center;gap:20px}header,footer,.bar{justify-content:space-between}header{padding:24px 0;border-bottom:2px solid}a,button{color:inherit;text-decoration:none}a:hover{text-decoration:underline}b,small,.num,footer{font:12px/1.6 monospace;letter-spacing:.08em}b{font-weight:bold}h1,h2,h3,.title{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif}h1{font-size:clamp(29px,4vw,51px);line-height:1.4;margin:14px 0}h2{font-size:25px}h3{margin-top:28px}.hero{display:grid;grid-template-columns:58% 42%;align-items:center;padding:38px 0}.hero p,small,.num,footer,aside{color:#555}svg{width:100%;display:block}.bar{border-bottom:1px solid}input{border:0;border-bottom:1px solid #aaa;padding:8px 0;width:160px;font:inherit}nav{flex-wrap:wrap;padding:16px 0;gap:8px}button{background:white;cursor:pointer;border:0;padding:5px 12px;font:inherit;font-size:14px}button[aria-pressed=true],button:hover{background:#191919;color:white}details{border-top:1px solid #ddd}summary{cursor:pointer;padding:22px 0;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:23px Georgia}details[open] summary:after{content:'−'}.title{font-size:19px;font-weight:bold;flex:1}article{max-width:680px;margin:0 auto 40px;line-height:2}article a{text-decoration:underline}blockquote{margin:20px 0;padding:16px;background:#f6f6f6;font:21px/1.7 Georgia,serif;text-align:center}aside{border-top:1px solid;padding:28px 0 50px}footer{border-top:1px solid;padding:20px 0}input[type=range]{accent-color:black;vertical-align:middle}output{font-family:monospace} @media(max-width:720px){.hero{display:block;padding:32px 0 16px}.hero svg{max-width:320px;margin:auto}summary{gap:12px}.title{font-size:17px}summary small{display:none}header{font-size:13px}b{letter-spacing:0}input{width:130px}nav{gap:2px}button{padding:5px 8px}}@media print{header,nav,input,aside,footer,.hero svg,details:not([open]){display:none}.hero{display:block}}
+header{flex-wrap:wrap;gap:12px 22px}header b{margin-right:auto}#bipt{border-block:1px solid;padding:26px 0 22px;margin-bottom:24px;scroll-margin-top:18px}#bipt h2{margin:3px 0 6px}#bipt p{margin:0;color:#555}.brow,.doc{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brow a{border:1px solid;padding:5px 14px;font-size:14px}.doc{border-top:1px solid #ddd;padding:14px 0;overflow-wrap:anywhere}.doc strong{flex:1;font-weight:500;min-width:140px}#files{margin-top:20px}#bipt .empty{font-size:14px;padding-top:15px;border-top:1px solid #ddd}@media(max-width:560px){header b{width:100%}header{gap:8px 14px}#bipt h2{font-size:22px}}@media print{#bipt{display:none}}
 </style>
-<header><b>∿ &nbsp; OPEN NOTES</b><a href="#notes">笔记目录</a><a href="https://github.com/zhanghanyu283">GitHub ↗</a></header>
+<header><b>∿ &nbsp; OPEN NOTES</b><a href="#bipt">北京石油化工学院</a><a href="#notes">笔记目录</a><a href="https://github.com/zhanghanyu283">GitHub ↗</a></header>
 <main><section class="hero"><div><small>MATHEMATICAL MODELING &amp; COMPLEX SYSTEMS</small><h1>数学建模与复杂系统</h1><p>从现实问题出发，记录模型的推导、实验与边界。</p></div>
 <svg viewBox="0 0 400 274" role="img" aria-label="洛伦兹系统在 x-z 平面上的轨迹"><path id="orbit" fill="none" stroke="black" stroke-width=".52"/><text x="200" y="267" text-anchor="middle" font-family="monospace" font-size="11">FIG. 01　 LORENZ ATTRACTOR</text></svg></section>
+<section id="bipt" aria-labelledby="school">
+<div class="brow"><div><small>BIPT　/　COURSE MATERIALS</small>
+<h2 id="school">北京石油化工学院</h2>
+<p>个人学习资料 · 课程笔记、实验记录与复习资料</p></div>
+<a href="https://github.com/zhanghanyu283/zhanghanyu283.github.io/upload/main/bipt" title="需仓库写入权限，提交后资料公开">上传资料 ↗</a></div>
+<div id="files">
+{% assign count = 0 %}
+{% assign docs = site.static_files | sort: 'path' %}
+{% for file in docs %}
+{% assign prefix = file.path | slice: 0, 6 %}
+{% if prefix == '/bipt/' and file.name != 'README.md' %}
+{% assign count = count | plus: 1 %}
+<a class="doc" href="{{ file.path | relative_url | escape }}"><strong>{{ file.path | remove_first: '/bipt/' | escape }}</strong><small>{{ file.extname | remove: '.' | upcase | escape }}　 ↗</small></a>
+{% endif %}
+{% endfor %}
+{% if count == 0 %}<p class="empty">暂未发布资料。</p>{% endif %}
+</div></section>
 <section id="notes"><div class="bar"><h2>笔记目录</h2><input type="search" id="query" placeholder="搜索全文…" aria-label="搜索全文"></div>
 <nav aria-label="筛选主题"><button aria-pressed="true">全部</button><button>数学建模</button><button>复杂系统</button><button>概率统计</button></nav>
 <p id="empty" hidden>没有匹配的笔记，请换一个关键词或选择“全部”。</p>
